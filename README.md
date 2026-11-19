@@ -1,255 +1,177 @@
 <div align="center">
 
-# ✨ AstreWork
-### Autonomous Remote Career Intelligence & Application Operating System
+# ⚡ Stride
+### Autonomous AI Career Operating System & In-Browser Application Engine
 
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.3.0%20(Turbopack)-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19.0.0-blue?style=for-the-badge&logo=react)](https://react.dev/)
-[![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9%20(Strict)-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9%20(Strict)-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Chrome Extension](https://img.shields.io/badge/Extension-Manifest%20V3-yellow?style=for-the-badge&logo=googlechrome)](https://developer.chrome.com/docs/extensions/)
 [![Prisma 7](https://img.shields.io/badge/Prisma-7%20(LibSQL)-2D3748?style=for-the-badge&logo=prisma)](https://www.prisma.io/)
-[![Provider Health](https://img.shields.io/badge/Providers-19%2F19%20HEALTHY-brightgreen?style=for-the-badge)](https://astrework.app/api/sources/health)
-[![Job Sync Engine](https://img.shields.io/badge/Job%20Sync-100%25%20PASSING-brightgreen?style=for-the-badge&logo=githubactions)](https://github.com/Hey-Astreon/Career_Engine/actions/workflows/job-sync.yml)
-[![Live Production](https://img.shields.io/badge/Live%20Production-astrework.app-success?style=for-the-badge)](https://astrework.app)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-CSS%20v4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 
-**AstreWork** is an autonomous, high-density AI Career Operating System engineered to streamline remote job discovery, multi-signal deduplication, deep 2-stage fit scoring, tailored application kit generation, and background auto-sync scheduling.
+**Stride** is an autonomous, high-density AI Career Operating System engineered to eliminate the manual friction of the modern hiring market. It couples an intelligent remote job discovery pipeline and 2-stage ATS match scoring engine with **StridePilot**—a high-autonomy Manifest V3 browser extension that executes closed Shadow DOM autofill, dynamic combobox actuation, synthetic resume uploading, and context-grounded AI screening answers.
 
-🌐 **Live Production Deployment:** [https://astrework.app](https://astrework.app)
+Co-created and architected by **Ayushi Raj** and **Roushan Kumar**.
+
+[Overview](#-system-architecture) • [Key Capabilities](#-core-capabilities) • [StridePilot Extension](#-stridepilot-browser-extension) • [Tech Stack](#-technical-stack) • [Quickstart](#-quickstart-guide) • [Founders](#-co-founders--architects)
 
 </div>
 
 ---
 
-## 🌟 Core System Pillars
+## 🧭 System Architecture
 
-### 1. 🌐 21-Source Remote Discovery Pipeline (100% Operational)
-A resilient, concurrent scraping engine executing via `Promise.allSettled()` with bounded watchdog timeouts and failure isolation across 21 global tech platforms:
-- **Direct ATS Portals:** Greenhouse, Ashby, Lever, Recruitee, SmartRecruiters, Workable
-- **Developer, Open Source & Student Fellowships:** Linux Foundation LFX Mentorship (CNCF), Simplify (Summer Internships & New Grad), HackerNews Who is Hiring, Arc.dev, BuiltIn, LinkedIn, Micro1
-- **Curated Remote Boards:** NoDesk Remote, Himalayas, WeWorkRemotely, Jobicy, RemoteOK, Remotive, Arbeitnow, HiringCafe
+```mermaid
+flowchart TD
+    subgraph StrideWeb["Stride Web Platform (Next.js 16 + React 19)"]
+        Dashboard["Workspace Dashboard\n(High-Density Design Tokens)"]
+        Scorer["Match Studio\n(2-Stage ATS Scoring Engine)"]
+        ResumeStudio["Single-Page A4 Resume Studio\n(Google XYZ Bullets & ATS Canvas)"]
+        LLMRouter["Multi-LLM Routing Cascade\n(Groq 500+ t/s · Gemini · Cerebras · NVIDIA)"]
+        DB[(Turso Cloud LibSQL\nPrisma 7 WAL Database)]
+    end
 
-### 2. 🎯 Match Studio & 2-Stage AI Scoring
-- **Stage 1 (Deterministic Fast Filter):** Evaluates experience bounds, posting recency, and keyword overlap in **< 10ms** across entire feeds.
-- **Stage 2 (Deep Composite Evaluation):** Analyzes role alignment, technical stack depth, and seniority fit using an ultra-fast multi-provider LLM router:
-  - **Primary:** Groq (`openai/gpt-oss-120b`, ~500 tokens/sec JSON evaluation).
-  - **Secondary:** Google Cloud Native Gemini (`gemini-3.8-flash`, 1M context GA).
-  - **Fallbacks:** Cerebras (`qwen-3.8-27b`) & NVIDIA NIM (`meta/llama-4-maverick`).
-- **Sub-5ms Caching:** Evaluated scores are persisted in LibSQL/SQLite for instant retrieval on subsequent visits.
+    subgraph StridePilot["StridePilot Browser Extension (Manifest V3)"]
+        HUD["Closed Shadow DOM HUD\n(#stridepilot-hud-host)"]
+        UCDE["Universal Combobox Engine\n(React-Select, Workday, Greenhouse)"]
+        SyntheticUpload["Zero-Click Synthetic Uploader\n(DataTransfer & File Injection)"]
+        Vault["Smart Q&A Semantic Vault\n(Context-Grounded Answers)"]
+    end
 
-### 3. 👤 Candidate Profile & Targeted Asset Synchronization
-- **Candidate Profiles:** Seamlessly switch between **Roushan Kumar** and **Ayushi Raj** via the header `ProfileSwitcher`.
-- **Locked Resume Variant Selector:** Maps job descriptions directly to specialized resume variants in candidate vaults (`docs/interview_vaults/`):
-  - AI Developer / GenAI Specialist
-  - AI Training & Benchmark Specialist (RLHF, Scale AI)
-  - Backend & Systems Developer (.NET, C#, Spring Boot, Java)
-  - Full Stack Developer (React, Next.js, Node.js)
-  - Product Developer & Startup Software Developer
-- **Empirical ATS Parseability:** Real-time PDF text layer extractability verification scoring 78,000+ characters directly from disk buffers (`isParseable: true`).
-  - **1-Click PDF Variant Downloader & Previewer (`/api/resume/download`):**
-    - High-speed streaming route handler with path traversal security (`path.basename()`), supporting inline viewing (`view=inline`) and direct download (`view=attachment`).
-    - **Match Studio Integration:** 1-Click "Download Tailored PDF" button, "Preview PDF" button, and collapsible catalog explorer for all candidate variants.
-    - **Quick Apply Toolkit:** Integrated tailored PDF card inside `QuickApplyDrawer` with dynamic variant pre-selection, instant download, and preview.
+    subgraph ATS["Enterprise Job Portals"]
+        Greenhouse["Greenhouse"]
+        Workday["Workday"]
+        Lever["Lever"]
+        GoogleCareers["Google Careers"]
+        Ashby["Ashby / Others"]
+    end
 
-### 4. 🚀 AstrePilot (Autonomous Form Autofill & AI Injector)
-- **Native Chrome Extension (Manifest V3):** Packaged browser extension featuring a clean light glass action popup, background service worker, automatic ATS portal detection badge (`boards.greenhouse.io`, `jobs.lever.co`, `myworkdayjobs.com`, `ashbyhq.com`, etc.), and global keyboard shortcut (`Alt+Shift+A`).
-- **Shadow DOM HUD:** Draggable, collapsible overlay (full card ↔ pill) rendered in a closed Shadow DOM so host-page CSS cannot interfere. Shows real-time field classification and profile previews, with a working Settings shortcut to the AstreWork settings page. All dynamic text is HTML-escaped before rendering.
-- **Zero-Hallucination AI Screening:** Automatically intercepts unknown `<textarea>` screening questions and queries the AstreWork multi-LLM backend (`/api/autopilot/answer`) to generate contextually accurate, non-hallucinated answers on the fly based on the active session's tailored resume.
-- **1-Click ZIP Download & Distribution:** Built directly into the AstreWork workspace settings (`astrepilot-extension.zip`) with instant token generation.
-
-### 5. 🔒 Enterprise-Grade API Security & Multi-Tenant Isolation
-- **Pipeline Lockdown:** Complete session-based verification enforcing `CRON_SECRET` and `getServerSession` boundaries over expensive data sync and scrape pipeline triggers.
-- **Strict Data Isolation:** All resume matching, kit generation, application tracking, and AI reasoning endpoints enforce strict `userId` alignment, eliminating cross-tenant spoofing and data leaks.
-- **Ownership Checks (IDOR-safe):** Resume variant read/update/compare and follow-up draft routes require a session **and** verify the record belongs to the caller; non-owners receive `404` so IDs cannot be probed. Scheduler history and source health require login.
-- **Safe Maintenance Scripts:** `cleanup_test_users.mjs` is a dry run by default and only deletes with `--confirm`.
-  - **Resume Variants Sidebar:** Dual-tab workspace ("Locked PDFs" vs "Saved Drafts") with 1-click preview and download for all official disk variants.
-  - **Complete Application Kit / Resume Builder:** Header modal providing full catalog inspection and instant downloads.
-
-### 4. 📝 1-Click Application Kit & Outreach Suite
-- Generates tailored application materials for every opportunity:
-  - Role-targeted resume bullet point suggestions
-  - Custom Cover Letters incorporating candidate STAR stories
-  - Recruiter InMails & Cold Emails
-  - Automated 5-day Follow-Up drafts
-- Application status pipeline (Discovered → Shortlisted → Applied → Screening → Technical Round → Offer).
-
-### 5. ⏰ Autonomous Background Sync Scheduler & Alert Engine
-- **Autonomous GitHub Actions Runner (`.github/workflows/job-sync.yml`):** Runs on automated cron schedule `0 */3 * * *` (8 runs daily) and manual dispatch, directly executing `scripts/run-discovery-cli.ts` on dedicated Ubuntu VM runners with direct connection to Turso Cloud, completely decoupling heavy web scraping from cloud gateway timeouts.
-- **DiscoveryScheduler & Concurrency:** Singleton engine with concurrent `BATCH_SIZE = 20` LibSQL insertion batches and non-blocking bulk freshness queries.
-- **Telemetry:** Real-time provider health dashboard tracking per-endpoint latency, error codes, and insertion yields.
-- **UI Integration:** Live pulse status indicators in the Sidebar and one-click "Enable Auto-Sync" / "Pause Sync" controls on the Dashboard.
-
-### 6. 🤖 Google Antigravity Autonomous Agent Core (`python_agents/`)
-Engineered with the official **Google Antigravity Python SDK (`google-antigravity`)**, running as high-autonomy background daemons:
-- **AI Screening Question Oracle API (`oracle_service.py`):** Multi-step reasoning agent synthesizing candidate profiles, technical architectures, and JD requirements into grounded 2-4 sentence form answers. Exposed via `/api/autopilot/oracle` with resilient fallback to internal multi-provider LLM.
-- **Self-Healing Scraper Daemon (`self_healer.py`):** Automatically detects scraper failures, parses broken response payloads, inspects live HTML DOM selectors, and drafts code patches for drifted job board schemas.
-- **Autonomous Headless Form Applier (`headless_applier.py`):** Playwright-powered autonomous form fill engine with human-in-the-loop review-only mode and full-page visual screenshot verification audits (`scratch/`).
-- **Deep Resume Tailorer & ATS Optimizer (`resume_tailorer.py`):** Generates high-impact STAR and Google X-Y-Z formula resume bullet points tailored to target job requirements.
+    StrideWeb <--> DB
+    StridePilot <-->|"Session Bridge & Sync"| StrideWeb
+    StridePilot -->|"Deterministic In-DOM Actuation"| ATS
+```
 
 ---
 
-## 🛠️ Technology Stack
+## ✨ Core Capabilities
 
-| Layer | Technologies |
+### 1. 🚀 StridePilot: In-Browser Autonomous Application Assistant <a id="-stridepilot-browser-extension"></a>
+A production Manifest V3 Chrome extension that acts as your autonomous co-pilot across every tier-1 enterprise job application portal:
+- **Closed Shadow DOM HUD (`#stridepilot-hud-host`):** Completely isolated from host-page CSS bleeding, guaranteeing zero style contamination across light and dark portal themes.
+- **Universal Combobox Detection Engine (UCDE):** Deterministically navigates, matches, and commits complex virtual-DOM dropdowns (React-Select, Material-UI, Workday select-boxes) without triggering unwanted option-zero overwrites.
+- **Zero-Click Synthetic Resume Injection:** Injects clean, recruiter-ready binary PDFs into target file inputs via synthetic `DataTransfer` payloads without popping unprompted downloads to disk.
+- **EEOC Dynamic Dependent Resolution:** Autonomous multi-pass execution discovering dynamically mounted demographic fields (e.g., resolving Hispanic/Latino conditions and accurately selecting federal race categories).
+- **Grounded AI Screening Oracle:** Context-aware semantic answers synthesized from your actual technical projects, eliminating repetitive buzzwords and preventing hallucinated responses.
+
+### 2. 🎯 Match Studio & Two-Stage ATS Scoring Engine
+- **Stage 1 (Deterministic Micro-Filter):** Evaluates posting freshness, seniority bounds, and keyword density in `< 10ms`.
+- **Stage 2 (Deep Semantic Evaluation):** Multi-model cascade routing across Groq (`openai/gpt-oss-120b`), Google Cloud Gemini 3.8 Flash, Cerebras, and NVIDIA NIM to compute comprehensive skill-match and role-alignment scores.
+- **Persistent Cache:** LibSQL/SQLite persistence delivers sub-5ms score lookups across repeatedly viewed listings.
+
+### 3. 📄 1-Page A4 Resume Studio (`/resume-maker` & `/resume-builder`)
+- **4-Tier Vertical Rhythm:** Strict single-page A4 geometry (`210mm x 297mm`) with an 8.5pt readability floor designed around the recruiter 6-second F-pattern gaze scan.
+- **Google XYZ Formula Alignment:** Automated bullet transformer: *"Accomplished [X], as measured by [Y], by doing [Z]"*.
+- **Canonical Clean Naming:** Downloads standardized recruiter-facing files (`<First_Last>_resume.pdf`) without awkward company tags or noisy uppercase filenames.
+
+### 4. 🎨 High-Density Workspace Design System
+- **Curated CSS Tokens:** Custom light & dark design system using refined tokens (`--canvas`, `--surface`, `--ink`, `--line`, `--blue`, `--green`).
+- **Ergonomic Keyboard Navigation:** Global navigation shortcuts (`Cmd+K` Command Palette, `Alt+Shift+A` HUD trigger, `J/K` table focus).
+- **Responsive Workspace Shell:** Compact rail navigation with full state preservation, zero visual jitter, and smooth Framer Motion transitions.
+
+### 5. 🌐 21-Source Concurrent Discovery Engine
+- Autonomous scraping across top tech platforms, open-source fellowships, and remote boards (Greenhouse, Lever, Ashby, Workable, LFX Mentorship, Simplify, HackerNews, Himalayas, Jobicy, BuiltIn).
+- SHA-256 canonical deduplication preventing duplicate job occurrences.
+
+---
+
+## 🛠️ Technical Stack
+
+| Domain | Technologies |
 | :--- | :--- |
-| **Frontend** | Next.js 16 (App Router + Turbopack), React 19, Tailwind CSS v4, Lucide Icons |
-| **Backend** | Next.js Server Components, API Route Handlers, Node.js v26 |
-| **Database & ORM**| LibSQL / SQLite (WAL mode), Prisma 7 (`@prisma/adapter-libsql`) |
-| **AI / LLM** | Groq API, Google Gemini 2.5 Flash, Cerebras, NVIDIA NIM |
-| **Autonomous Agents** | Google Antigravity Python SDK (`google-antigravity`), FastAPI, Playwright, Pydantic |
-| **State Management**| Zustand, React Context, SWR / Fetch |
-| **PDF & Document Parsing**| Native binary text extraction, PDF-Parse, Cheerio |
+| **Frontend Architecture** | React 19, Next.js 16 (App Router + Turbopack), Tailwind CSS v4, Framer Motion, Lucide Icons |
+| **Browser Extension** | Chrome Extensions API (Manifest V3), Shadow DOM, Virtual DOM Event Synthesis |
+| **Backend & APIs** | Next.js Server Components, Edge Route Handlers, Node.js v26 |
+| **Database & ORM** | Prisma 7, LibSQL, Turso Cloud Database (WAL mode) |
+| **AI Orchestration** | Groq LPU, Google Cloud Native Gemini, Cerebras, NVIDIA NIM |
+| **Security & Privacy** | Session-level tenant isolation, Closed Shadow DOM isolation, PBKDF2/AES-GCM vault security |
+| **Testing & Quality** | Vitest, TypeScript 5.9 (Strict Mode), Automated DOM Actuation Suites |
 
 ---
 
-## 🚀 Quick Start Runbook
+## ⚡ Quickstart Guide
 
-### 1. Clone & Install Dependencies
+### Prerequisites
+- Node.js `v20.x` or higher (Node v26 supported)
+- npm or pnpm
+- Google Chrome (for StridePilot extension)
+
+### 1. Clone & Install
 ```bash
-git clone https://github.com/Hey-Astreon/Career_Engine.git
-cd Career_Engine
+git clone https://github.com/Silenttears-cloud/Stride-Career-Engine.git
+cd Stride-Career-Engine
 npm install
 ```
 
-### 2. Environment Configuration
+### 2. Configure Environment
 Create a `.env` file in the project root:
 ```env
 DATABASE_URL="file:./prisma/dev.db"
-NEXTAUTH_SECRET="your-nextauth-secret"
+NEXTAUTH_SECRET="your-nextauth-secret-key"
 NEXTAUTH_URL="http://localhost:3000"
 
-# AI Provider Keys
+# Multi-LLM API Keys (Add at least one)
 GROQ_API_KEY="your-groq-api-key"
 GEMINI_API_KEY="your-gemini-api-key"
-NVIDIA_NIM_API_KEY="your-nvidia-nim-api-key"
-CEREBRAS_API_KEY="your-cerebras-api-key"
 ```
 
-### 3. Initialize Database & Seed Profiles
+### 3. Initialize Database
 ```bash
-npx prisma db push --skip-generate
+npx prisma db push
 npx tsx prisma/seed.ts
 ```
 
-### 4. Launch Development Server
+### 4. Start Development Server
 ```bash
 npm run dev
-# Or execute ./launch.bat on Windows
 ```
-Visit **[http://localhost:3000](http://localhost:3000)** in your browser.
+Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
-### 5. Launch Google Antigravity Agent Core
-The autonomous Python agents run in an isolated environment (`python_agents/.venv`) on Python 3.12+:
+### 5. Load StridePilot Chrome Extension
+1. Open Google Chrome and navigate to `chrome://extensions/`.
+2. Enable **Developer mode** (toggle in the top-right corner).
+3. Click **Load unpacked** and select the `extension/` directory from this repository.
+4. Navigate to any supported job application (Greenhouse, Lever, Workday) and press `Alt+Shift+A` to launch the StridePilot HUD!
+
+---
+
+## 🧪 Verification & Testing
+
+Execute the comprehensive test suite validating ATS parsers, combobox drivers, and synthetic upload engines:
 ```bash
-# Setup Python virtualenv and install dependencies
-cd python_agents
-python -m venv .venv
-# Windows: .venv\Scripts\activate | Unix: source .venv/bin/activate
-pip install -r requirements.txt
-playwright install chromium
-cd ..
-
-# Start the Agent Gateway daemon (FastAPI on port 8000)
-npm run agent:gateway
-
-# Or trigger standalone autonomous agent tasks:
-npm run agent:heal ASTRA          # Diagnose/heal broken scraper selectors
-npm run agent:apply -- <URL>      # Run headless Playwright form applier (review-only)
-npm run agent:tailor              # Generate STAR/Google X-Y-Z tailored resume bullets
-
-# Deploy Agent Core to Cloud (Heroku Container via GitHub Student Credits):
-npm run deploy:agent:heroku
-```
-
-### 6. Production Validation & Testing
-```bash
-# Run unit & integration test suite (30 test files / 317 tests)
+# Run unit & integration test runner
 npm test
 
-# Typecheck
+# Run strict type checking
 npx tsc --noEmit
-
-# Production Build (Turbopack)
-npm run build
 ```
 
 ---
 
-## ☁️ Autonomous Production Deployment (LIVE)
+## 👩‍💻 Co-Founders & Architects
 
-AstreWork is officially live in production at **[https://astrework.app](https://astrework.app)** running on Oracle Cloud Always-Free ARM Ampere A1 (4 OCPUs, 24 GB RAM) with Caddy reverse proxy (automated Let's Encrypt SSL/TLS & HTTP/3), Turso LibSQL Cloud, and automated Watchtower continuous deployment.
+<div align="center">
 
-### 1. Production Architecture
-- **Dedicated Hardware:** Oracle Cloud `VM.Standard.A1.Flex` (4 ARM64 OCPUs, 24 GB RAM in Mumbai `ap-mumbai-1`)
-- **Reverse Proxy & SSL:** Caddy (`caddy:alpine`) with automatic HTTPS & TLS-ALPN-01 certificates for `astrework.app` and `agent.astrework.app`
-- **Container Mesh (`docker-compose.prod.yml`):**
-  - `astrepilot_web`: Next.js 16 standalone web application (:3000)
-  - `astrework_agent`: Antigravity Python Agent Core gateway (:8000)
-  - `astrework_redis`: Redis 7 LRU cache
-  - `caddy`: Dual reverse proxy & automated TLS
-  - `watchtower`: Continuous deployment watcher auto-reloading containers on new GHCR image pushes
-- **CD Automation:** GitHub Actions ARM64 buildx pushes both `career_engine:latest` and `career_engine-agent:latest` to GHCR on `git push origin main`
-- **Live Production URLs:**
-  - Web Application: [https://astrework.app](https://astrework.app)
-  - Antigravity Agent Core: [https://agent.astrework.app](https://agent.astrework.app)
+| **Ayushi Raj** | **Roushan Kumar** |
+| :---: | :---: |
+| [@Silenttears-cloud](https://github.com/Silenttears-cloud) | [@Hey-Astreon](https://github.com/Hey-Astreon) |
+| **Co-Founder & AI Product Developer** | **Co-Founder & Systems Architect** |
+| Frontend Architecture, Design System, StridePilot HUD & Form Actuation | Distributed Pipeline, Backend Infrastructure, Database & Scrapers |
 
-### 2. Configure Production Environment Variables (`.env`)
-In your production `.env` file on the Oracle Cloud server, configure the following keys:
-
-| Variable | Description |
-| :--- | :--- |
-| `TURSO_DATABASE_URL` | Remote Turso LibSQL connection (`libsql://...`) |
-| `TURSO_AUTH_TOKEN` | Turso database JWT auth token |
-| `GROQ_API_KEY` | Primary LLM inference key (`openai/gpt-oss-120b`, ~500 t/s) |
-| `GEMINI_API_KEY` | Google Cloud Gemini 3.8 Flash API key for Next.js & Antigravity Agents |
-| `CEREBRAS_API_KEY` | Cerebras fast fallback API key (`qwen-3.8-27b`) |
-| `NVIDIA_NIM_API_KEY` | NVIDIA NIM enterprise reasoning key (`meta/llama-4-maverick`) |
-| `NEXTAUTH_SECRET` | NextAuth session encryption secret |
-| `NEXTAUTH_URL` | Production deployment URL (`https://astrework.app`) |
-| `AGENT_GATEWAY_URL` | Internal Docker agent URL (`http://agent:8000` or `https://agent.astrework.app`) |
-
-### 3. Synchronize Cloud Database Anytime
-Whenever new opportunities or candidate updates are made locally, sync them to Turso Cloud in one command:
-```bash
-npm run db:sync:turso
-```
-
----
-
-## 🏛️ Directory Structure
-
-```text
-Career_Engine/
-├── src/
-│   ├── app/                            # App Router (59 production routes)
-│   │   ├── (workspace)/                # Protected dashboard, match, builder, outreach
-│   │   └── api/                        # Scrapers, match scoring, kits, scheduler, health
-│   ├── components/                     # High-density UI tokens, ProfileSwitcher, Sidebar
-│   ├── lib/
-│   │   ├── providers/                  # 21 Job source providers & normalization engine
-│   │   ├── ai/                         # Multi-LLM router, scorer, ATS validator, drafter
-│   │   └── scheduler.ts                # DiscoveryScheduler singleton engine
-│   └── store/                          # Zustand candidate context store
-├── python_agents/                      # Google Antigravity Python Agent Core (SDK)
-│   ├── services/                       # Oracle, Self-Healer, Headless Applier, Resume Tailorer
-│   ├── config.py                       # Antigravity SDK Agent configurations
-│   ├── main.py                         # FastAPI Agent Gateway (:8000)
-│   └── requirements.txt                # Python SDK dependencies
-├── extension/                          # AstrePilot MV3 extension (popup, HUD, background worker)
-├── prisma/                             # Database schema & candidate seed data
-├── docs/                               # System documentation & interview vaults
-│   └── interview_vaults/               # Consolidated candidate interview vaults
-├── public/                             # Static brand assets & candidate documents
-└── scripts/                            # Discovery CLI, diagnostics & migration tools
-```
-
----
-
-## 👨‍💻 Founders & Core Architects
-
-- **Roushan Kumar** ([@Hey-Astreon](https://github.com/Hey-Astreon)) — *Lead Systems Architect & Core Developer*
-- **Ayushi Raj** ([@Silenttears-cloud](https://github.com/Silenttears-cloud)) — *AI Systems & Product Developer*
+</div>
 
 ---
 
 <div align="center">
-  <sub>Built with precision, brotherhood, and relentless dedication for the modern remote software developer.</sub>
+  <sub>Engineered with precision, technical rigor, and deep devotion to candidate empowerment.</sub>
 </div>
