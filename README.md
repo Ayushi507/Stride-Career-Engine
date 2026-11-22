@@ -79,9 +79,9 @@ A production Manifest V3 Chrome extension that acts as your autonomous co-pilot 
 - **Ergonomic Keyboard Navigation:** Global navigation shortcuts (`Cmd+K` Command Palette, `Alt+Shift+A` HUD trigger, `J/K` table focus).
 - **Responsive Workspace Shell:** Compact rail navigation with full state preservation, zero visual jitter, and smooth Framer Motion transitions.
 
-### 5. 🌐 21-Source Concurrent Discovery Engine
-- Autonomous scraping across top tech platforms, open-source fellowships, and remote boards (Greenhouse, Lever, Ashby, Workable, LFX Mentorship, Simplify, HackerNews, Himalayas, Jobicy, BuiltIn).
-- SHA-256 canonical deduplication preventing duplicate job occurrences.
+### 5. 🌐 21-Platform Ingestion Suite (13 Active Tech Platforms)
+- Distributed discovery engine featuring 13 active production scrapers on a 3-hour cron schedule + 8 platform normalizers across top tech platforms, open-source fellowships, and remote boards (Greenhouse, Lever, Ashby, Workable, LFX Mentorship, Simplify, HackerNews, Himalayas, Jobicy, BuiltIn).
+- SHA-256 canonical deduplication preventing duplicate job occurrences across all ingestion sources.
 
 ---
 
@@ -95,7 +95,7 @@ A production Manifest V3 Chrome extension that acts as your autonomous co-pilot 
 | **Database & ORM** | Prisma 7, LibSQL, Turso Cloud Database (WAL mode) |
 | **AI Orchestration** | Groq LPU, Google Cloud Native Gemini, Cerebras, NVIDIA NIM |
 | **Security & Privacy** | Session-level tenant isolation, Closed Shadow DOM isolation, PBKDF2/AES-GCM vault security |
-| **Testing & Quality** | Vitest, TypeScript 5.9 (Strict Mode), Automated DOM Actuation Suites |
+| **Testing & Quality** | Vitest (64 test files / 592 tests, 100% passing), TypeScript 5.9 (Strict Mode), Automated DOM Actuation Suites |
 
 ---
 
@@ -108,8 +108,8 @@ A production Manifest V3 Chrome extension that acts as your autonomous co-pilot 
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/Silenttears-cloud/Stride-Career-Engine.git
-cd Stride-Career-Engine
+git clone https://github.com/Hey-Astreon/Career_Engine.git
+cd Career_Engine
 npm install
 ```
 
@@ -147,9 +147,9 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 ## 🧪 Verification & Testing
 
-Execute the comprehensive test suite validating ATS parsers, combobox drivers, and synthetic upload engines:
+Execute the comprehensive test suite (64 test files / 592 tests, 100% passing Vitest run) validating ATS parsers, combobox drivers, and synthetic upload engines:
 ```bash
-# Run unit & integration test runner
+# Run unit & integration test runner (592 tests across 64 test files)
 npm test
 
 # Run strict type checking
@@ -164,7 +164,7 @@ npx tsc --noEmit
 
 | **Ayushi Raj** | **Roushan Kumar** |
 | :---: | :---: |
-| [@Silenttears-cloud](https://github.com/Silenttears-cloud) | [@Hey-Astreon](https://github.com/Hey-Astreon) |
+| [@Ayushi507](https://github.com/Ayushi507) | [@Hey-Astreon](https://github.com/Hey-Astreon) |
 | **Co-Founder & AI Product Developer** | **Co-Founder & Systems Architect** |
 | Frontend Architecture, Design System, StridePilot HUD & Form Actuation | Distributed Pipeline, Backend Infrastructure, Database & Scrapers |
 
