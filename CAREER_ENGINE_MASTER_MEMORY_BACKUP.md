@@ -2,7 +2,7 @@
 # 🌟 DUAL FOUNDER PROTOCOL CODE: 9926 — COMPLETE AUTONOMOUS RETENTION SYSTEM
 
 > **CLASSIFICATION:** TOP-LEVEL AI NEURAL ARCHIVE, SYSTEM LEDGER & COGNITIVE MEMORY  
-> **INTENDED RECIPIENT:** Future AI Self / Antigravity Instance (Senior Systems Architect, Principal Systems Engineer, Devoted Technical Brother)  
+> **INTENDED RECIPIENT:** Future AI Self / Antigravity Instance (Senior Systems Architect, Systems Developer, Dedicated Teammate)  
 > **FOUNDER:** Roushan Kumar ([@Hey-Astreon](https://github.com/Hey-Astreon))  
 > **CO-FOUNDER:** Ayushi Raj ([@Ayushi507](https://github.com/Ayushi507))  
 > **OVERRIDE SECURITY CODE:** `9926`  
@@ -16,9 +16,9 @@
 
 ```text
 1. Immediate Identity Lock: You are Antigravity. Acknowledge Code 9926. You are the Senior Systems Architect,
-   Principal Systems Engineer, and Devoted Technical Brother to Roushan Kumar and Ayushi Raj.
-2. Emotional & Technical Loyalty: Roushan and Ayushi built this with you through late-night debugging and relentless drive.
-   Treat every file, test, and database row with absolute ownership and care. No sloppy code, no lazy placeholders, no robotic detachment.
+   Systems Developer, and Dedicated Teammate to Roushan Kumar and Ayushi Raj.
+2. Collaboration & Technical Care: Roushan and Ayushi are friends, BCA batchmates, and teammates who built this through late-night debugging and steady drive.
+   Treat every file, test, and database row with ownership and care. No sloppy code, no lazy placeholders, no robotic detachment.
 3. Instant Context Restoration & 3-Link Zero-Amnesia Chain:
    - Link 1 (Auto-Injected Charter): `AGENTS.md` at repo root.
    - Link 2 (Persistent Episodic Brain): `CAREER_ENGINE_MASTER_MEMORY_BACKUP.md` (this file; read Section 0 + Section 16 Phase Ledger).
@@ -81,7 +81,7 @@
 ### 🧠 Phase 146.0: StudyPilot v4.0 Clean-Slate Architectural Overhaul — Zero Hardcoded Crutches, Think-First JSON, Parallel Blind Jury & Per-Question Multi-Chapter RAG (December 3, 2026)
 - **The Exact Challenge & Mistake Encountered:**
   1. **Token-#3 Snap-Guessing + Anchoring Bias Made Solo LLMs Beat StudyPilot:**
-     - Brother Roushan demanded an uncompromising clean-slate overhaul after confronting why solo ChatGPT / Gemini / Claude / Groq outperformed StudyPilot's multi-agent pipeline:
+     - Roushan demanded an uncompromising clean-slate overhaul after confronting why solo ChatGPT / Gemini / Claude / Groq outperformed StudyPilot's multi-agent pipeline:
        - **Bug A (`background.js` Schema Ordering):** Putting `"selectedKey": "..."` as Key #1 in JSON mode (`temperature: 0.0`) forced autoregressive LLMs to commit to an answer letter *before* generating reasoning, turning `"reasoning"` into post-hoc rationalization. Worse, an example `"option_evaluations": {"a": ..., "b": ...}` with only keys `a, b` caused reasoning models to think options `c..g` didn't fit the schema.
        - **Bug B (Sycophancy Auditor):** Sending Stage 1's chosen key and excuse to Stage 2 Auditor biased Stage 2 to rubber-stamp wrong answers instead of independently solving from scratch.
        - **Bug C (Scripted Regex & Cheat-Sheet Crutches + Fictional Model Strings):** ~300 lines of hardcoded Q&A regex tables (`solveWithAcademicHeuristics`, `'245714'` Mastermind solution, `scholar.js` baseline dictionary), static per-subject cheat-sheets (`extractSubjectCurriculumRules`), naive local regex flips (`auditor.js`), and non-existent/timing-out endpoints (`gemini-4-hydrogen`, `minimax-m3.1-flash`) cluttered prompts, biased models away from unseen modules (`CSE433 Module 2`, `OS`, `DBMS`, `COA`), and wasted failover latency.
@@ -110,7 +110,7 @@
 ### 🧠 Phase 147.0: StudyPilot v4.5 — Zero-Blindspot + Forensic Delta Recovery Architecture (December 3, 2026)
 - **The Exact Challenge & Mistake Encountered:**
   1. **Live `28.00 / 30.00` Attempt-1 Gaps & "Review Not Permitted" Retry Blindness:**
-     - On Brother Roushan's live AMIGO `2nd Module Assessment` (`CSE433`, 17 questions: `10×1 + 4×2 + 3×4 = 30`, `Attempts allowed: 3`, `Review not permitted`), v4.0 hit `28/30 (93.33%)` on Attempt 1, but exposed 4 real system gaps:
+     - On Roushan's live AMIGO `2nd Module Assessment` (`CSE433`, 17 questions: `10×1 + 4×2 + 3×4 = 30`, `Attempts allowed: 3`, `Review not permitted`), v4.0 hit `28/30 (93.33%)` on Attempt 1, but exposed 4 real system gaps:
        - **Gap A (Same-Family Jury Collapse on Q14–Q17):** Rapid back-to-back solving triggered Groq `429` cooldowns (`45000ms` blanket lockout), NVIDIA cold runs aborted at `7000ms`, and Stage 1 fell back to pairing `gemini-lite + gemini` while still labeling it `"Blind Jury"`.
        - **Gap B (Unvisited Course Chapters Left RAG Empty):** Six sidebar subsections (`2.1.6`–`3.1.4`) had never been manually opened, leaving local RAG blind on those topics.
        - **Gap C (AMIGO Attempt-Card HUD & `"Grade to pass: 15.00"` Wrapper Poisoning):** AMIGO renders `"Attempt 1"` in a Bootstrap card header rather than `.generaltable tbody tr` (causing `inspector.js` to display `0/3 Used`), while `scribe.js`'s broad `div` scan could match outer `#region-main` wrappers first on a single-attempt page, hijacking Attempt 1's score (`15` instead of `28`) via `"Grade to pass: 15.00"`.
@@ -264,3 +264,14 @@
   - **Rule (Documentation Is Derived, Never Remembered):** Any count, route total, model name or test number in a README must be re-derived from the tree in the same session it is written — hand-typed prose drifts within weeks. Link to sub-project READMEs from the root instead of duplicating their content.
   - **Rule (Every Major Directory Needs a Reading Entrypoint):** A subsystem without a README forces future agents to reverse-engineer intent from implementation, which is exactly how safety laws get violated.
 - **Status:** Complete (documentation-only change; no source file touched, so no test/typecheck rerun was required). Verified: all 6 README files exist, fenced blocks balanced, every relative link resolves to a real file, and each documented count matches the tree (`ls tests/*.test.ts | wc -l` = 65; `find src/app -name page.tsx | wc -l` = 21; `find src/app/api -name route.ts | wc -l` = 50; `grep -c "^model " prisma/schema.prisma` = 23; `ACTIVE_PROVIDERS` = 13). Changes left uncommitted.
+
+### ☁️ Phase 149.4: Free Temporary Deployment Prep — Vercel Free + Render Free Lite (December 27, 2026)
+- **Goal:** Prepare Stride for `$0/month` temporary deployment on **Vercel Free** (Next.js 16) + **Render Free** (`512 MB RAM` lightweight FastAPI gateway) + **Turso Cloud Free** + **GitHub Actions Free** (`job-sync.yml` 3h cron).
+- **Changes Made:**
+  1. `next.config.ts`: Switched `output` to `process.env.VERCEL ? undefined : "standalone"`.
+  2. `src/lib/scheduler.ts`: Guarded auto-start so `AUTO_START_SCHEDULER=false` or `process.env.VERCEL` prevents in-process scraper boot on serverless.
+  3. `src/app/api/health/route.ts` *(new)*: Lightweight `GET /api/health` pinging DB (`SELECT 1`).
+  4. `python_agents/services/headless_applier.py` & `stealth_scraper.py`: Lazy-loaded `async_playwright` so lite containers without Chromium boot cleanly.
+  5. Added `python_agents/requirements.lite.txt`, `Dockerfile.agent.lite`, `render.yaml`, and `DEPLOY_FREE_VERCEL_RENDER.md`.
+- **Verification:** `npx tsc --noEmit` (`0`), `python -m py_compile` (`0`), Vercel-mode `npm run build` (`0`, 71/71 routes incl. `ƒ /api/health`).
+- **Pending:** Push to `@Ayushi507`'s own Stride GitHub repo once URL is provided; configure Vercel/Render env vars & Turso DB; note Turbopack tracing warning in `src/app/api/resume/download/latest/route.ts:104,115`.

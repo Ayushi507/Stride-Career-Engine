@@ -1,0 +1,16 @@
+# Render Free Blueprint — Stride Lite Agent Gateway
+# Maintained by Ayushi Raj (@Ayushi507)
+services:
+  - type: web
+    name: stride-agent-gateway
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.agent.lite
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: GEMINI_API_KEY
+        sync: false

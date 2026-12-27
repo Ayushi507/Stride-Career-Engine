@@ -1,0 +1,10 @@
+# Lightweight requirements for Render Free Tier (512 MB RAM)
+# Excludes Playwright/Chromium so the FastAPI AI Gateway stays under 512 MB RAM.
+fastapi==0.143.3
+uvicorn==0.54.0
+pydantic==2.14.1
+python-dotenv==1.2.4
+httpx==0.28.1
+requests==2.34.2
+google-antigravity==0.1.22
+google-genai==2.31.0

@@ -10,7 +10,15 @@ import time
 import re
 import tempfile
 from typing import Dict, Any, Optional
-from playwright.async_api import async_playwright
+
+def _load_playwright():
+    try:
+        from playwright.async_api import async_playwright
+        return async_playwright
+    except ImportError as exc:
+        raise RuntimeError(
+            "Playwright is not installed in this lite container. Run headless_applier on a full VPS/local worker."
+        ) from exc
 
 async def fill_application_form(
     url: str,
@@ -47,6 +55,7 @@ async def fill_application_form(
         "timestamp": time.time(),
     }
 
+    async_playwright = _load_playwright()
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         context = await browser.new_context(viewport={"width": 1280, "height": 900})

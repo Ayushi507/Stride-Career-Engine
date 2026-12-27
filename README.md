@@ -221,13 +221,12 @@ Career_Engine/
 
 ---
 
-## 👨‍💻 Founders & architects
+## 👩‍💻 Founder & Developer
 
-- **Roushan Kumar** ([@Hey-Astreon](https://github.com/Hey-Astreon)) — *Lead Systems Architect & Core Developer*
-- **Ayushi Raj** ([@Ayushi507](https://github.com/Ayushi507)) — *AI Systems & Product Developer*
+- **Ayushi Raj** ([@Ayushi507](https://github.com/Ayushi507)) — *Founder, AI Systems & Full-Stack Developer*
 
 ---
 
 <div align="center">
-  <sub>Built with precision, brotherhood, and relentless dedication for the modern remote software developer.</sub>
+  <sub>Built with precision and relentless dedication for the modern remote software developer.</sub>
 </div>

@@ -1,0 +1,22 @@
+# Lightweight Render Free Tier (512 MB RAM) image for Stride Agent Gateway
+# Excludes Playwright Chromium so boot stays fast (~80-110 MB RAM).
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY python_agents/requirements.lite.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+COPY python_agents /app/python_agents
+
+EXPOSE 8000
+
+CMD ["sh", "-c", "python -m python_agents.main"]

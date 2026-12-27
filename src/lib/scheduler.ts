@@ -328,8 +328,14 @@ const globalForScheduler = global as unknown as { discoveryScheduler: DiscoveryS
 export const discoveryScheduler = globalForScheduler.discoveryScheduler || new DiscoveryScheduler();
 if (process.env.NODE_ENV !== "production") globalForScheduler.discoveryScheduler = discoveryScheduler;
 
-// Boot auto-start for VPS / Docker environments
-if (process.env.AUTO_START_SCHEDULER === "true" || process.env.NODE_ENV === "production") {
+// Boot auto-start only for persistent VPS / Docker environments (never Vercel Serverless)
+const shouldAutoStart =
+  process.env.AUTO_START_SCHEDULER === "true" ||
+  (process.env.NODE_ENV === "production" &&
+    process.env.AUTO_START_SCHEDULER !== "false" &&
+    !process.env.VERCEL);
+
+if (shouldAutoStart) {
   discoveryScheduler.start();
 }
 

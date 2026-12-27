@@ -173,7 +173,7 @@ export function ProfileSwitcher() {
                         )}
                         {isPartner && (
                           <span className="shrink-0 rounded bg-[var(--blue-soft)] px-1 py-0.2 font-mono text-[7px] font-bold text-[var(--blue)]">
-                            PARTNER
+                            TEAM
                           </span>
                         )}
                       </span>

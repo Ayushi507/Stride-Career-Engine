@@ -13,7 +13,15 @@ import json
 import re
 import urllib.parse
 from typing import Dict, Any, List, Optional
-from playwright.async_api import async_playwright
+
+def _load_playwright():
+    try:
+        from playwright.async_api import async_playwright
+        return async_playwright
+    except ImportError as exc:
+        raise RuntimeError(
+            "Playwright is not installed in this lite container. Use GitHub Actions or a full worker for browser scraping."
+        ) from exc
 
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -32,6 +40,7 @@ async def harvest_wellfound_jobs(
     jobs: List[Dict[str, Any]] = []
     intercepted_graphql: List[Dict[str, Any]] = []
 
+    async_playwright = _load_playwright()
     async with async_playwright() as p:
         browser = await p.chromium.launch(
             headless=True,
@@ -253,6 +262,7 @@ async def harvest_jobright_jobs(
     """
     jobs: List[Dict[str, Any]] = []
 
+    async_playwright = _load_playwright()
     async with async_playwright() as p:
         browser = await p.chromium.launch(
             headless=True,
