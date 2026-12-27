@@ -9,6 +9,7 @@ import { FormattedJobDescription } from "@/components/FormattedJobDescription";
 import { calculateRejectionRate, sortProviderHealth, summarizeProviderHealth, type ProviderHealthSnapshot } from "@/lib/dashboardStats";
 import { ProviderHealthReport } from "@/components/ProviderHealthReport";
 import { QuickApplyDrawer } from "@/components/QuickApplyDrawer";
+import { formatRelativeAge } from "@/lib/dateUtils";
 
 interface JobItem { id: string; company: string; title: string; category: string; jobType: string; experienceLevel: string; platform: string; location: string; isRemote: boolean; remoteScope?: string | null; applicantCount: number | null; postedAt?: string | null; firstSeenAt?: string | null; createdAt?: string | null; url: string; rawDescription: string; hasFullText?: boolean; isExpired?: boolean; }
 interface TrustFlag { signalId: string; label: string; impact: number; layer: 1 | 2 | 3; evidence?: string; }
@@ -34,15 +35,6 @@ function formatSyncTime(value?: string | null, currentMs: number = Date.now()) {
   const hours = Math.floor(minutes / 60);
   if (hours < 24) return `Synced ${hours}h ago`;
   return `Synced ${Math.floor(hours / 24)}d ago`;
-}
-
-export function formatRelativeAge(postedAtStr?: string | null, fallbackDateStr?: string | null, currentMs: number = Date.now()): string {
-  const candidate = postedAtStr ? { value: postedAtStr, label: "Posted" } : fallbackDateStr ? { value: fallbackDateStr, label: "First seen" } : null;
-  if (!candidate) return "Date unavailable";
-  const timestamp = new Date(candidate.value).getTime();
-  if (!Number.isFinite(timestamp) || timestamp <= 0) return "Date unavailable";
-  const diff = Math.max(0, currentMs - timestamp); const minutes = Math.floor(diff / 60000); const hours = Math.floor(diff / 3600000); const days = Math.floor(diff / 86400000);
-  if (minutes < 1) return `${candidate.label} just now`; if (minutes < 60) return `${candidate.label} ${minutes}m ago`; if (hours < 24) return `${candidate.label} ${hours}h ago`; if (days === 1) return `${candidate.label} 1d ago`; return `${candidate.label} ${days}d ago`;
 }
 
 function MatchBadge({ score }: { score?: FeedScoreInfo }) {

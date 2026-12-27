@@ -6,7 +6,7 @@
     "test": "vitest run",
     "d3-6": "npx ts-node -e \"import('./src/lib/providers/registry').then(m=>m.runAllProviders().then(()=>console.log('DONE')))\"",
     "dev": "next dev",
-    "build": "prisma generate && node scripts/package-extension.js && next build",
+    "build": "prisma generate && node scripts/package-extension.js && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "db:sync:turso": "node scripts/sync-to-turso.mjs",
