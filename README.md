@@ -88,7 +88,38 @@ A separate MV3 extension for Amity Online (AMIGO) and Moodle courses: textbook-g
 
 ## 🛠️ Technology stack
 
-| Layer | Technologies |
+### 1. 🚀 StridePilot: In-Browser Autonomous Application Assistant <a id="-stridepilot-browser-extension"></a>
+A production Manifest V3 Chrome extension that acts as your autonomous co-pilot across every tier-1 enterprise job application portal:
+- **Closed Shadow DOM HUD (`#stridepilot-hud-host`):** Completely isolated from host-page CSS bleeding, guaranteeing zero style contamination across light and dark portal themes.
+- **Universal Combobox Detection Engine (UCDE):** Deterministically navigates, matches, and commits complex virtual-DOM dropdowns (React-Select, Material-UI, Workday select-boxes) without triggering unwanted option-zero overwrites.
+- **Zero-Click Synthetic Resume Injection:** Injects clean, recruiter-ready binary PDFs into target file inputs via synthetic `DataTransfer` payloads without popping unprompted downloads to disk.
+- **EEOC Dynamic Dependent Resolution:** Autonomous multi-pass execution discovering dynamically mounted demographic fields (e.g., resolving Hispanic/Latino conditions and accurately selecting federal race categories).
+- **Grounded AI Screening Oracle:** Context-aware semantic answers synthesized from your actual technical projects, eliminating repetitive buzzwords and preventing hallucinated responses.
+
+### 2. 🎯 Match Studio & Two-Stage ATS Scoring Engine
+- **Stage 1 (Deterministic Micro-Filter):** Evaluates posting freshness, seniority bounds, and keyword density in `< 10ms`.
+- **Stage 2 (Deep Semantic Evaluation):** Multi-model cascade routing across Groq (`openai/gpt-oss-120b`), Google Cloud Gemini 3.8 Flash, Cerebras, and NVIDIA NIM to compute comprehensive skill-match and role-alignment scores.
+- **Persistent Cache:** LibSQL/SQLite persistence delivers sub-5ms score lookups across repeatedly viewed listings.
+
+### 3. 📄 1-Page A4 Resume Studio (`/resume-maker` & `/resume-builder`)
+- **4-Tier Vertical Rhythm:** Strict single-page A4 geometry (`210mm x 297mm`) with an 8.5pt readability floor designed around the recruiter 6-second F-pattern gaze scan.
+- **Google XYZ Formula Alignment:** Automated bullet transformer: *"Accomplished [X], as measured by [Y], by doing [Z]"*.
+- **Canonical Clean Naming:** Downloads standardized recruiter-facing files (`<First_Last>_resume.pdf`) without awkward company tags or noisy uppercase filenames.
+
+### 4. 🎨 High-Density Workspace Design System
+- **Curated CSS Tokens:** Custom light & dark design system using refined tokens (`--canvas`, `--surface`, `--ink`, `--line`, `--blue`, `--green`).
+- **Ergonomic Keyboard Navigation:** Global navigation shortcuts (`Cmd+K` Command Palette, `Alt+Shift+A` HUD trigger, `J/K` table focus).
+- **Responsive Workspace Shell:** Compact rail navigation with full state preservation, zero visual jitter, and smooth Framer Motion transitions.
+
+### 5. 🌐 21-Platform Ingestion Suite (13 Active Tech Platforms)
+- Distributed discovery engine featuring 13 active production scrapers on a 3-hour cron schedule + 8 platform normalizers across top tech platforms, open-source fellowships, and remote boards (Greenhouse, Lever, Ashby, Workable, LFX Mentorship, Simplify, HackerNews, Himalayas, Jobicy, BuiltIn).
+- SHA-256 canonical deduplication preventing duplicate job occurrences across all ingestion sources.
+
+---
+
+## 🛠️ Technical Stack
+
+| Domain | Technologies |
 | :--- | :--- |
 | **Frontend** | Next.js 16 (App Router + Turbopack), React 19, Tailwind CSS v4, Framer Motion, Lucide icons |
 | **Backend** | Next.js route handlers / server components, Node.js |
@@ -117,7 +148,7 @@ Create `.env` in the project root (see `.env.example`):
 
 ```env
 DATABASE_URL="file:./prisma/dev.db"
-NEXTAUTH_SECRET="your-nextauth-secret"
+NEXTAUTH_SECRET="your-nextauth-secret-key"
 NEXTAUTH_URL="http://localhost:3000"
 
 GROQ_API_KEY="..."
@@ -133,7 +164,7 @@ TURSO_AUTH_TOKEN="..."
 ### 3. Database
 
 ```bash
-npx prisma db push --skip-generate
+npx prisma db push
 npx tsx prisma/seed.ts
 ```
 
