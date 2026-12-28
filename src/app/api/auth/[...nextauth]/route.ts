@@ -1,22 +1,7 @@
 import NextAuth from "next-auth";
 import { authOptions } from "@/lib/auth";
 
-// Sanitize legacy NEXTAUTH_URL from older project settings
-if (
-  !process.env.NEXTAUTH_URL ||
-  process.env.NEXTAUTH_URL.includes("career-engine")
-) {
-  if (process.env.NODE_ENV === "production") {
-    process.env.NEXTAUTH_URL = "https://stride.app";
-  }
-}
-if (
-  process.env.NEXTAUTH_URL_INTERNAL &&
-  process.env.NEXTAUTH_URL_INTERNAL.includes("career-engine")
-) {
-  process.env.NEXTAUTH_URL_INTERNAL = process.env.NEXTAUTH_URL;
-}
-
+// NEXTAUTH_URL normalization lives once in @/lib/auth (exact legacy hostnames only).
 const handler = NextAuth(authOptions);
 
 export { handler as GET, handler as POST };
