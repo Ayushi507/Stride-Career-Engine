@@ -9,19 +9,25 @@ import { db } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { isDeveloperEmail } from "@/lib/authCandidate";
 
-// Sanitize legacy NEXTAUTH_URL from older project settings
-if (
-  !process.env.NEXTAUTH_URL ||
-  process.env.NEXTAUTH_URL.includes("career-engine")
-) {
-  if (process.env.NODE_ENV === "production") {
-    process.env.NEXTAUTH_URL = "https://stride.app";
+// Sanitize only the exact legacy project hostname (do not override custom URLs like stride-career-engine.vercel.app)
+function isExactLegacyUrl(rawUrl?: string): boolean {
+  if (!rawUrl) return false;
+  try {
+    const { hostname } = new URL(rawUrl);
+    return hostname === "career-engine.vercel.app" || hostname === "career-engine.onrender.com";
+  } catch {
+    return false;
   }
 }
-if (
-  process.env.NEXTAUTH_URL_INTERNAL &&
-  process.env.NEXTAUTH_URL_INTERNAL.includes("career-engine")
-) {
+
+if (!process.env.NEXTAUTH_URL || isExactLegacyUrl(process.env.NEXTAUTH_URL)) {
+  if (process.env.NODE_ENV === "production") {
+    process.env.NEXTAUTH_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://stride.app";
+  }
+}
+if (process.env.NEXTAUTH_URL_INTERNAL && isExactLegacyUrl(process.env.NEXTAUTH_URL_INTERNAL)) {
   process.env.NEXTAUTH_URL_INTERNAL = process.env.NEXTAUTH_URL;
 }
 

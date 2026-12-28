@@ -9,13 +9,22 @@ function resolveBaseUrl(): string {
     return process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "");
   }
 
-  // 2. NextAuth URL if valid and NOT legacy or localhost
-  if (
-    process.env.NEXTAUTH_URL &&
-    !process.env.NEXTAUTH_URL.includes("career-engine") &&
-    !process.env.NEXTAUTH_URL.includes("localhost")
-  ) {
-    return process.env.NEXTAUTH_URL.replace(/\/$/, "");
+  // 2. NextAuth URL if valid and NOT the exact legacy hostname or localhost
+  if (process.env.NEXTAUTH_URL) {
+    try {
+      const { hostname } = new URL(process.env.NEXTAUTH_URL);
+      const isLegacy = hostname === "career-engine.vercel.app" || hostname === "career-engine.onrender.com";
+      const isLocal = hostname === "localhost" || hostname === "127.0.0.1";
+      if (!isLegacy && !isLocal) {
+        return process.env.NEXTAUTH_URL.replace(/\/$/, "");
+      }
+    } catch {
+      // Fall through to Vercel/default production URL
+    }
+  }
+
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`.replace(/\/$/, "");
   }
 
   // 3. Default authoritative production domain
